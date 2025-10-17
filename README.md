@@ -111,7 +111,7 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
 │                              Global Internet (Multi-Region)                                 │
-│                   🇿🇼 Zimbabwe  🇿🇲 Zambia  🇨🇷 Costa Rica  🇺🇸 United States                  │
+│                   🇿🇼 Zimbabwe  🇿🇲 Zambia  🇨🇷 Costa Rica  🇺🇸 United States                    │
 └─────────────────────────────┬───────────────────────────────────────────────────────────────┘
                               │
                        ┌──────▼──────┐
@@ -188,12 +188,12 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
         └───────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        Data Residency & Compliance                         │
+│                        Data Residency & Compliance                          │
 │                                                                             │
-│  Primary Region: us-east-1 (N. Virginia) - HIPAA Compliant                │
-│  Backup Region:  us-west-2 (Oregon) - HIPAA Compliant                     │
-│  Data Processing: Edge locations in Zimbabwe, Costa Rica for latency       │
-│  Compliance: HIPAA, GDPR, Zimbabwe DPA, Costa Rica PRODHAB                │
+│  Primary Region: us-east-1 (N. Virginia) - HIPAA Compliant                  │
+│  Backup Region:  us-west-2 (Oregon) - HIPAA Compliant                       │
+│  Data Processing: Edge locations in Zimbabwe, Costa Rica for latency        │
+│  Compliance: HIPAA, GDPR, Zimbabwe DPA, Costa Rica PRODHAB                  │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
