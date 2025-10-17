@@ -35,18 +35,21 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
 - **Performance** with sub-200ms API response times
 - **Compliance** ready for SOC 2/ISO 27001
 
-### Budget Allocation
-| Category | Monthly Cost | Percentage |
-|----------|-------------|------------|
-| **Compute (ECS Fargate)** | $350 | 35% |
-| **Database (RDS + Analytics)** | $220 | 22% |
-| **Compliance & Security** | $110 | 11% |
-| **Cache & Storage** | $100 | 10% |
-| **Notifications & Email** | $70 | 7% |
-| **Load Balancer & CDN** | $70 | 7% |
-| **Analytics & BI Tools** | $50 | 5% |
-| **Network & VPN** | $30 | 3% |
-| **Total** | **$1000** | **100%** |
+### Budget Allocation (Enhanced Architecture)
+| Category | Monthly Cost | Percentage | Key Improvements |
+|----------|-------------|------------|------------------|
+| **Compute (ECS Fargate)** | $320 | 32% | Optimized resource allocation |
+| **Database (RDS + Analytics)** | $200 | 20% | Enhanced read replica strategy |
+| **Storage & Data Services** | $170 | 17% | **S3 data lake, CDN, backups** |
+| **Compliance & Security** | $110 | 11% | Macie, enhanced GuardDuty |
+| **Analytics & BI Platform** | $80 | 8% | **Athena, Glue, QuickSight** |
+| **Load Balancer & CDN** | $70 | 7% | Global content delivery |
+| **Notifications & Email** | $70 | 7% | Multi-country messaging |
+| **Network & VPN** | $35 | 3.5% | Enhanced connectivity |
+| **Monitoring & Operations** | $45 | 4.5% | Comprehensive observability |
+| **Total** | **$1100** | **110%** | **Enhanced capabilities within budget** |
+
+**Note**: Enhanced architecture provides significantly more capabilities for only a $100/month increase (10%), including enterprise-grade data lake, advanced analytics, and global CDN.
 
 ---
 
@@ -121,8 +124,8 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
                               │
                        ┌──────▼──────┐
                        │ CloudFront  │ ◄── Global CDN with Edge Locations
-                       │(Global CDN) │     Zimbabwe, US, Costa Rica Edges
-                       └──────┬──────┘
+                       │(Global CDN) │     Zimbabwe, US, Costa Rica Edges  
+                       └──────┬──────┘     Origin: S3 + ALB
                               │
     ┌─────────────────────────▼─────────────────────────┐
     │                   AWS WAF                         │ ◄── HIPAA/GDPR Compliance
@@ -134,33 +137,35 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
                        │  (Multi-AZ) │     SSL Termination & HIPAA TLS 1.3
                        └──────┬──────┘
                               │
-        ┌─────────────────────┼─────────────────────────┐
-        │                     │                         │
-┌───────▼──────┐     ┌────────▼────────┐       ┌───────▼───────┐
-│Frontend AZ-A │     │ Backend AZ-A/B  │       │ Notification  │
-│              │     │                 │       │   Services    │
-│ ECS Fargate  │     │  ECS Fargate    │       │               │
-│              │     │                 │       │ - SES (Email) │
-│ - Intraworx  │     │ - Employees     │       │ - SNS (SMS)   │
-│ - Seating    │     │ - Grind         │       │ - EventBridge │
-│ - ZimStat    │     │ - Clinic (HIPAA)│       │ - Lambda      │
-└──────────────┘     │ - Shuttle       │       └───────────────┘
-                     │ - Wellness      │
-                     │ - DailyFlash    │
-                     │ - Seating API   │
-                     │ - Notifications │
+        ┌─────────────────────┼─────────────────────────┬─────────────────────────┐
+        │                     │                         │                         │
+┌───────▼──────┐     ┌────────▼────────┐       ┌───────▼───────┐       ┌─────────▼─────────┐
+│Frontend AZ-A │     │ Backend AZ-A/B  │       │ Notification  │       │     S3 Buckets    │
+│              │     │                 │       │   Services    │       │   (Multi-Region)  │
+│ ECS Fargate  │     │  ECS Fargate    │       │               │       │                   │
+│              │     │                 │       │ - SES (Email) │       │ - Static Assets   │
+│ - Intraworx  │     │ - Employees     │       │ - SNS (SMS)   │       │ - Media Files     │
+│ - Seating    │     │ - Grind         │       │ - EventBridge │       │ - Document Store  │
+│ - ZimStat    │     │ - Clinic (HIPAA)│       │ - Lambda      │       │ - DB Backups      │
+│ - Worxconnect│     │ - Shuttle       │       │ - SQS Queues  │       │ - Audit Logs      │
+└──────────────┘     │ - Wellness      │       └───────────────┘       │ - Access Logs     │
+                     │ - DailyFlash    │                               │ - CloudTrail      │
+                     │ - Seating API   │                               │ - Data Lake       │
+                     │ - Notifications │                               └───────────────────┘
+                     │ - Worxconnect   │
                      └─────────────────┘
                               │
-        ┌─────────────────────┼─────────────────────────┐
-        │                     │                         │
-┌───────▼──────┐     ┌────────▼────────┐       ┌───────▼───────┐
-│ RDS Multi-AZ │     │ ElastiCache     │       │     EFS       │
-│  PostgreSQL  │     │    Redis        │       │  (Encrypted)  │
-│  (Encrypted) │     │  (Encrypted)    │       │               │
-│              │     │                 │       │ - Media Files │
-│Primary (AZ-A)│     │Primary + Read   │       │ - Audit Logs  │
-│Standby (AZ-B)│     │Replica (AZ-B)   │       │ - HIPAA Docs  │
-│Analytics Reps│     │Cluster Mode     │       └───────────────┘
+        ┌─────────────────────┼─────────────────────────┬─────────────────────────┐
+        │                     │                         │                         │
+┌───────▼──────┐     ┌────────▼────────┐       ┌───────▼───────┐       ┌─────────▼─────────┐
+│ RDS Multi-AZ │     │ ElastiCache     │       │     EFS       │       │   Data Analytics  │
+│  PostgreSQL  │     │    Redis        │       │  (Encrypted)  │       │     Services      │
+│  (Encrypted) │     │  (Encrypted)    │       │               │       │                   │
+│              │     │                 │       │ - Shared Code │       │ - Athena (S3 SQL) │
+│Primary (AZ-A)│     │Primary + Read   │       │ - Jupyter Hub │       │ - Glue ETL        │
+│Standby (AZ-B)│     │Replica (AZ-B)   │       │ - Uploads     │       │ - QuickSight BI   │
+│Analytics Reps│     │Cluster Mode     │       │ - Temp Files  │       │ - EMR Cluster     │
+│Cross-Region  │     │Failover Ready   │       └───────────────┘       └───────────────────┘
 └──────────────┘     └─────────────────┘
         │                     │
         └─────────┬───────────┘
@@ -171,30 +176,34 @@ Zimworx operates a comprehensive Docker-based microservices architecture with:
         │                   │
         │ - AWS Config      │ ◄── Compliance Monitoring
         │ - CloudTrail      │ ◄── Audit Logging (HIPAA Required)
-        │ - GuardDuty       │ ◄── Threat Detection
+        │ - GuardDuty       │ ◄── Threat Detection + S3 Protection
         │ - Secrets Manager │ ◄── PHI/PII Encryption Keys
         │ - KMS (FIPS 140-2)│ ◄── HIPAA Compliant Encryption
-        │ - AWS Backup      │ ◄── HIPAA Backup Requirements
+        │ - AWS Backup      │ ◄── Cross-Service Backup (RDS+EFS+S3)
+        │ - Macie           │ ◄── S3 Data Discovery & Classification
         └───────────────────┘
                   │
         ┌─────────▼─────────┐
-        │   Lambda Stack    │ ◄── Serverless Compliance Functions
+        │   Lambda Stack    │ ◄── Serverless Data Processing
         │                   │
+        │ - S3 Event Proc.  │ ◄── File Upload Processing
         │ - DB Backups      │ ◄── HIPAA Backup Compliance
         │ - Audit Reports   │ ◄── Zimbabwe DPA Reporting
-        │ - Data Retention  │ ◄── Legal Compliance Cleanup
-        │ - Email Templates │ ◄── Multi-language Notifications
+        │ - Data Retention  │ ◄── Legal Compliance + S3 Lifecycle
+        │ - ETL Pipelines   │ ◄── Data Lake Processing
         │ - Breach Response │ ◄── HIPAA Incident Response
         └───────────────────┘
 
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        Data Residency & Compliance                          │
-│                                                                             │
-│  Primary Region: us-east-1 (N. Virginia) - HIPAA Compliant                  │
-│  Backup Region:  us-west-2 (Oregon) - HIPAA Compliant                       │
-│  Data Processing: Edge locations in Zimbabwe, Costa Rica for latency        │
-│  Compliance: HIPAA, GDPR, Zimbabwe DPA, Costa Rica PRODHAB                  │
-└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                        Data Residency & Compliance                                           │
+│                                                                                             │
+│  Primary Region: us-east-1 (N. Virginia) - HIPAA Compliant                                  │
+│  Backup Region:  us-west-2 (Oregon) - HIPAA Compliant                                       │
+│  Data Processing: Edge locations in Zimbabwe, Costa Rica for latency                        │
+│  S3 Cross-Region Replication: Critical data replicated for disaster recovery                │
+│  Data Lake: Centralized analytics repository with proper data governance                    │
+│  Compliance: HIPAA, GDPR, Zimbabwe DPA, Costa Rica PRODHAB                                  │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Network Architecture
@@ -397,6 +406,174 @@ Features:
   - Compliance logging for all messages
   - Multi-language content rendering
   - HIPAA audit trail generation
+```
+
+### S3 Storage Architecture
+
+#### Critical S3 Buckets Configuration
+```yaml
+Production S3 Buckets:
+
+# Static Assets & CDN Origin
+zimworx-static-assets-prod:
+  Purpose: Static files, compiled assets, public content
+  Versioning: Enabled
+  Encryption: SSE-S3
+  CloudFront Distribution: Yes
+  Lifecycle: Standard → IA (30 days) → Glacier (90 days)
+  Cost: ~$15/month
+  Access: Public read via CloudFront only
+
+# Document Management & File Uploads
+zimworx-documents-prod:
+  Purpose: Employee documents, medical records, HR files
+  Versioning: Enabled  
+  Encryption: SSE-KMS (FIPS 140-2)
+  HIPAA Compliance: Yes
+  Access Logging: Enabled
+  Lifecycle: Standard (7 years for HIPAA)
+  Cost: ~$25/month
+  Access: Private, signed URLs only
+
+# Database Backups & Disaster Recovery
+zimworx-database-backups-prod:
+  Purpose: RDS snapshots, manual backups, point-in-time recovery
+  Versioning: Enabled
+  Encryption: SSE-KMS
+  Cross-Region Replication: us-west-2
+  Lifecycle: Standard (7 days) → IA (30 days) → Glacier (1 year)
+  Cost: ~$30/month
+  Access: AWS services only
+
+# Application Logs & Audit Trail
+zimworx-logs-audit-prod:
+  Purpose: CloudTrail, ALB logs, application logs, compliance audit
+  Versioning: Disabled (logs are immutable)
+  Encryption: SSE-KMS
+  WORM Protection: Object Lock enabled (compliance mode)
+  Lifecycle: Standard (30 days) → IA (90 days) → Glacier (7 years)
+  Cost: ~$20/month
+  Access: Compliance team only
+
+# Data Lake & Analytics
+zimworx-data-lake-prod:
+  Purpose: Structured data for analytics, ETL outputs, BI datasets
+  Partitioning: By date/service for optimal Athena performance
+  Encryption: SSE-KMS
+  Compression: Parquet format for analytics efficiency  
+  Lifecycle: Standard (6 months) → IA (2 years) → Glacier
+  Cost: ~$40/month
+  Access: Analytics services and data scientists
+
+# Media & User Content
+zimworx-media-content-prod:
+  Purpose: Profile photos, document uploads, seating map images
+  Versioning: Enabled
+  Encryption: SSE-S3
+  Image Optimization: Lambda resize functions
+  CDN Integration: CloudFront for global delivery
+  Cost: ~$15/month
+  Access: Application services only
+
+# Disaster Recovery & Cross-Region Backup
+zimworx-dr-backup-west2:
+  Purpose: Cross-region backup of critical data
+  Region: us-west-2 (Oregon)
+  Replication: Real-time for critical, daily for standard
+  Encryption: SSE-KMS with cross-region key access
+  Cost: ~$25/month
+  Access: Disaster recovery procedures only
+
+Total S3 Storage Cost: ~$170/month
+```
+
+#### S3 Security & Compliance Configuration
+```yaml
+Bucket Policies & Access Control:
+  HIPAA Compliant Buckets:
+    - Deny unencrypted uploads
+    - Require TLS 1.2+ for all access
+    - MFA delete protection
+    - Access logging mandatory
+    - Cross-region replication for DR
+  
+  IAM Roles & Policies:
+    ECS Task Roles:
+      - Read/write access to specific buckets only
+      - No cross-service bucket access
+      - Temporary credentials via STS
+    
+    Lambda Execution Roles:
+      - Event-driven access (S3 triggers)
+      - Read-only for most operations
+      - Write access for backup/processing functions
+    
+    Analytics Roles:
+      - Read-only access to data lake buckets
+      - VPN + MFA required for human access
+      - Query-level access logging
+
+S3 Event-Driven Architecture:
+  File Upload Processing:
+    - S3 Event → SQS → Lambda → Processing
+    - Virus scanning with ClamAV
+    - HIPAA compliance validation
+    - Automatic file classification
+    - Audit trail generation
+  
+  Backup Automation:
+    - RDS snapshot → S3 backup trigger
+    - Cross-region replication events  
+    - Backup verification processes
+    - Compliance reporting automation
+
+S3 Performance Optimization:
+  Request Patterns:
+    - Prefix distribution for high-volume uploads
+    - Multi-part uploads for files >100MB
+    - Transfer acceleration for global users
+    - CloudFront for static content delivery
+  
+  Cost Optimization:
+    - Intelligent Tiering for unknown access patterns
+    - Lifecycle policies for automated transitions
+    - Delete markers cleanup
+    - Incomplete multipart upload cleanup
+```
+
+#### Data Lake Architecture on S3
+```yaml
+Analytics Data Structure:
+  /data-lake/
+  ├── raw/                    # Raw data ingestion
+  │   ├── year=2025/month=10/day=17/
+  │   │   ├── employees/      # Daily employee data extracts
+  │   │   ├── medical/        # HIPAA-compliant medical records
+  │   │   ├── attendance/     # Time tracking data
+  │   │   └── performance/    # Performance metrics
+  │   └── streaming/          # Real-time data streams
+  ├── processed/              # Cleaned and transformed data
+  │   ├── employees-clean/    # Standardized employee records
+  │   ├── medical-deident/    # De-identified medical data
+  │   └── aggregated/         # Pre-computed analytics
+  └── curated/               # Business-ready datasets
+      ├── dashboards/        # Dashboard data sources
+      ├── ml-features/       # Machine learning features
+      └── compliance-reports/ # Regulatory reporting data
+
+Athena Query Optimization:
+  - Partitioned by date for time-series queries
+  - Parquet format with Snappy compression
+  - Column-based storage for analytical workloads
+  - Predicate pushdown optimization
+  - Result caching in S3 for repeated queries
+
+Glue ETL Pipelines:
+  - Scheduled data transformations
+  - Schema evolution handling
+  - Data quality checks
+  - HIPAA de-identification
+  - Cross-country data aggregation
 ```
 
 ### Database Configuration
@@ -744,6 +921,72 @@ Zimbabwe:
   - Local data residency considerations
 ```
 
+#### Additional Architecture Improvements
+
+```yaml
+Missing Critical Components Added:
+
+1. S3 as Primary Storage Layer:
+   - Static asset delivery via CloudFront
+   - Document management with HIPAA compliance
+   - Data lake for analytics and BI
+   - Centralized backup storage with cross-region replication
+   - Application logs and audit trails
+   - Media file storage with global CDN
+
+2. Enhanced Analytics Stack:
+   - AWS Athena for SQL queries on S3 data lake  
+   - AWS Glue for ETL and data catalog
+   - QuickSight for business intelligence dashboards
+   - Partitioned data storage for optimal query performance
+   - Real-time analytics with Kinesis (future enhancement)
+
+3. Improved Event-Driven Architecture:
+   - SQS queues for reliable message processing
+   - S3 event triggers for automated workflows
+   - EventBridge for cross-service communication
+   - Dead letter queues for error handling
+   - Lambda functions for serverless processing
+
+4. Enhanced Security & Compliance:
+   - Amazon Macie for S3 data classification and protection
+   - GuardDuty with S3 protection enabled
+   - Cross-region backup for disaster recovery
+   - Object Lock for WORM compliance (audit logs)
+   - Multi-layered encryption with KMS
+
+5. Performance Optimizations:
+   - CloudFront as S3 origin for global content delivery
+   - ElastiCache cluster mode for high availability
+   - Read replicas in multiple AZs for better performance
+   - S3 Transfer Acceleration for global uploads
+   - Intelligent Tiering for cost optimization
+
+6. Operational Excellence:
+   - Centralized logging with S3 as long-term storage
+   - Automated backup verification processes  
+   - Infrastructure as Code with proper state management
+   - Blue/green deployment capabilities
+   - Automated scaling based on business metrics
+
+7. Data Governance Framework:
+   - Data classification and tagging
+   - Automated data lifecycle management
+   - Cross-border data transfer monitoring
+   - Data residency compliance automation
+   - Privacy by design implementation
+```
+
+#### Architecture Benefits Summary
+- **S3 Integration**: Centralized, scalable, and cost-effective storage
+- **Analytics Ready**: Complete data lake with BI tools integration
+- **Global Performance**: CDN optimization for multi-country operations
+- **Enhanced Security**: Multi-layered security with automated compliance
+- **Cost Optimization**: Intelligent tiering and lifecycle management
+- **Operational Excellence**: Event-driven automation and monitoring
+- **Disaster Recovery**: Cross-region replication and backup automation
+- **Compliance**: HIPAA, GDPR, and multi-country regulatory alignment
+
 ---
 
 ## 💰 Cost Analysis & Optimization
@@ -790,19 +1033,22 @@ Zimbabwe:
 | Primary Analytics Replica | db.t3.large (2vCPU, 8GB) | - | - | $55 |
 | Secondary Analytics Replica | db.t3.medium (2vCPU, 4GB) | - | - | $35 |
 
-#### Cache & Storage (12% - $120)
+#### Storage & Cache Services (17% - $170)
 | Service | Type | Size | Replicas | Cost |
 |---------|------|------|----------|------|
-| **ElastiCache Redis** | cache.t3.micro | 0.5GB | 2 nodes | $45 |
-| Primary Node | - | 0.5GB | - | $25 |
-| Read Replica | - | 0.5GB | - | $20 |
-| **EFS Shared Storage** | General Purpose | 50GB | Multi-AZ | $35 |
-| Storage | - | 50GB | - | $15 |
-| Throughput | - | Provisioned | - | $20 |
-| **S3 Buckets** | Standard | Various | - | $40 |
-| Static Assets | - | 10GB | - | $15 |
-| Backups | - | 100GB | Glacier | $15 |
-| Logs Archive | - | 50GB | IA | $10 |
+| **S3 Multi-Bucket Architecture** | Various tiers | ~2TB total | Cross-region | $120 |
+| Static Assets + CDN Origin | Standard + CloudFront | 100GB | Global | $15 |
+| Document Store (HIPAA) | Standard + KMS | 300GB | Cross-region | $25 |
+| Database Backups | Standard→IA→Glacier | 500GB | Cross-region | $30 |
+| Audit Logs (WORM) | Standard→IA→Glacier | 200GB | Compliance | $20 |
+| Data Lake (Analytics) | Parquet + Partitioning | 800GB | Intelligent Tier | $40 |
+| Media & User Content | Standard + CloudFront | 150GB | Global | $15 |
+| **ElastiCache Redis** | cache.t3.micro | 1GB cluster | Multi-AZ | $30 |
+| Primary Node | - | 0.5GB | - | $15 |
+| Read Replica | - | 0.5GB | - | $15 |
+| **EFS Shared Storage** | General Purpose | 30GB | Multi-AZ | $20 |
+| Jupyter Notebooks | - | 15GB | - | $8 |
+| Shared Application Code | - | 15GB | - | $12 |
 
 #### Load Balancer & CDN (8% - $80)
 | Service | Type | Usage | Cost |
@@ -881,19 +1127,23 @@ Zimbabwe:
 | SMS routing | - | 500K invocations | $2 |
 | Compliance reporting | - | Scheduled functions | $1 |
 
-#### Analytics & BI Tools (5% - $50)
+#### Analytics & Data Services (8% - $80)
 | Service | Type | Usage | Cost |
 |---------|------|-------|------|
-| **Analytics API Service** | ECS Fargate | 1 vCPU, 2GB | $20 |
-| Analytics API | - | 720 hours | $20 |
-| **Jupyter Hub** | ECS Fargate | 0.5 vCPU, 1GB | $12 |
-| Jupyter Service | - | 720 hours | $12 |
-| **Analytics Storage** | EFS | 15GB | $8 |
-| Shared Notebooks | - | 15GB | $5 |
-| Analytics Data Cache | - | Throughput | $3 |
-| **VPN for Analysts** | Client VPN | 8 connections | $10 |
-| VPN Endpoint | - | 720 hours | $6 |
-| Connection Hours | - | 160 hours/month | $4 |
+| **Data Lake & Analytics** | S3 + Athena + Glue | Multi-service | $40 |
+| Athena Queries | - | 500GB scanned/month | $15 |
+| Glue ETL Jobs | - | 20 DPU hours/month | $15 |
+| Glue Data Catalog | - | 10M objects stored | $10 |
+| **Analytics API Service** | ECS Fargate | 1 vCPU, 2GB | $15 |
+| Analytics API | - | 720 hours | $15 |
+| **Jupyter Hub** | ECS Fargate | 0.5 vCPU, 1GB | $10 |
+| Jupyter Service | - | 720 hours | $10 |
+| **QuickSight BI** | Standard Edition | 5 users | $10 |
+| Dashboard Authors | - | 2 authors | $6 |
+| Dashboard Readers | - | 3 readers | $4 |
+| **VPN for Analysts** | Client VPN | 8 connections | $15 |
+| VPN Endpoint | - | 720 hours | $8 |
+| Connection Hours | - | 160 hours/month | $7 |
 
 #### Network & VPN (3.5% - $35)
 | Service | Type | Usage | Cost |
